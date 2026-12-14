@@ -35,6 +35,7 @@
     initProcessRail();
     initWordmarkReveal();
     initBackToTop();
+    initCertLightbox();
   });
 
   // -------------------------------------------------------------------------
@@ -545,6 +546,50 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 13. Official Certificates Lightbox Viewer
+  // -------------------------------------------------------------------------
+  function initCertLightbox() {
+    const cards = $$('.ald-cert-card[data-cert-src]');
+    if (!cards.length) return;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'ald-cert-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML = `
+      <div class="ald-cert-lightbox-dialog">
+        <button type="button" class="ald-cert-lightbox-close" aria-label="Close certificate preview">&times;</button>
+        <img src="" alt="">
+        <div class="ald-cert-lightbox-caption"></div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const imgEl = $('img', overlay);
+    const capEl = $('.ald-cert-lightbox-caption', overlay);
+    const closeBtn = $('.ald-cert-lightbox-close', overlay);
+
+    const close = () => overlay.classList.remove('is-open');
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        imgEl.src = card.getAttribute('data-cert-src') || '';
+        imgEl.alt = card.getAttribute('data-cert-title') || 'Official Certificate';
+        capEl.textContent = card.getAttribute('data-cert-title') || '';
+        overlay.classList.add('is-open');
+      });
+    });
+
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
     });
   }
 })();
