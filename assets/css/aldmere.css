@@ -121,6 +121,7 @@ body.ald-page h4 {
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
+  max-width: 100%;
   text-decoration: none;
   transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
 }
@@ -313,7 +314,8 @@ body.ald-page h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: clamp(0.65rem, 1.5vw, 1.5rem);
+  min-width: 0;
 }
 
 .ald-brand {
@@ -321,7 +323,12 @@ body.ald-page h4 {
   align-items: center;
   gap: 0.72rem;
   text-decoration: none;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.ald-brand>div {
+  min-width: 0;
 }
 
 .ald-brand-logo {
@@ -355,6 +362,9 @@ body.ald-page h4 {
   letter-spacing: -0.025em;
   line-height: 1.1;
   color: var(--ald-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 0.35s ease;
 }
 
@@ -364,6 +374,9 @@ body.ald-page h4 {
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--ald-ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 0.35s ease;
 }
 
@@ -415,6 +428,7 @@ body.ald-page h4 {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .ald-phone-pill {
@@ -456,10 +470,78 @@ body.ald-page h4 {
   text-align: left;
 }
 
+@media (max-width: 1260px) {
+  .ald-phone-pill {
+    display: none;
+  }
+
+  .ald-nav-link {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.85rem;
+  }
+
+  .ald-brand-name {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1260px) {
+  .ald-phone-pill {
+    display: none;
+  }
+
+  .ald-nav-link {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.85rem;
+  }
+
+  .ald-brand-name {
+    font-size: 1rem;
+  }
+}
+
 @media (max-width: 991px) {
 
   .ald-nav-links,
   .ald-phone-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .ald-brand-sub {
+    display: none;
+  }
+
+  .ald-brand-name {
+    font-size: 0.95rem;
+  }
+
+  .ald-nav-actions {
+    gap: 0.5rem;
+  }
+
+  .ald-nav-actions .ald-btn {
+    min-height: 2.45rem;
+    padding: 0.28rem 0.34rem 0.28rem 0.9rem;
+    font-size: 0.82rem;
+    gap: 0.45rem;
+  }
+
+  .ald-nav-actions .ald-btn-circle {
+    width: 1.82rem;
+    height: 1.82rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .ald-nav-actions .ald-btn {
+    min-height: 2.3rem;
+    padding: 0.32rem 0.78rem;
+    font-size: 0.78rem;
+  }
+
+  .ald-nav-actions .ald-btn-circle {
     display: none;
   }
 }
@@ -1945,14 +2027,105 @@ body.ald-page h4 {
   margin: 0 auto;
 }
 
+.ald-certs-carousel {
+  position: relative;
+}
+
+.ald-certs-nav {
+  position: absolute;
+  top: 43%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--ald-border-strong);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ald-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -8px rgba(10, 27, 61, 0.25);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.ald-certs-nav:hover:not(:disabled) {
+  background: var(--ald-accent);
+  border-color: var(--ald-accent);
+  color: #FFFFFF;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.ald-certs-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
+
+.ald-certs-nav--prev {
+  left: -18px;
+}
+
+.ald-certs-nav--next {
+  right: -18px;
+}
+
+.ald-certs-nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 768px) {
+  .ald-certs-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ald-certs-nav--prev {
+    left: 4px;
+  }
+
+  .ald-certs-nav--next {
+    right: 4px;
+  }
+}
+
 .ald-certs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.75rem;
-  align-items: start;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0.35rem 0.25rem 1.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 91, 255, 0.4) rgba(10, 27, 61, 0.07);
+}
+
+.ald-certs-grid::-webkit-scrollbar {
+  height: 7px;
+}
+
+.ald-certs-grid::-webkit-scrollbar-track {
+  background: rgba(10, 27, 61, 0.06);
+  border-radius: 999px;
+}
+
+.ald-certs-grid::-webkit-scrollbar-thumb {
+  background: rgba(31, 91, 255, 0.35);
+  border-radius: 999px;
+}
+
+.ald-certs-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 91, 255, 0.6);
 }
 
 .ald-cert-card {
+  flex: 0 0 calc((100% - 3rem) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
   background: transparent;
   border: none;
   padding: 0;
@@ -2068,8 +2241,14 @@ body.ald-page h4 {
 }
 
 @media (max-width: 920px) {
-  .ald-certs-grid {
-    grid-template-columns: 1fr;
+  .ald-cert-card {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  .ald-cert-card {
+    flex: 0 0 82%;
   }
 }
 

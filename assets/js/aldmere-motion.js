@@ -35,6 +35,7 @@
     initProcessRail();
     initWordmarkReveal();
     initBackToTop();
+    initCertCarousel();
     initCertLightbox();
   });
 
@@ -550,8 +551,60 @@
   }
 
   // -------------------------------------------------------------------------
-  // 13. Official Certificates Lightbox Viewer
+  // 13. Official Certificates Lightbox Viewer & Carousel Scroll Buttons
   // -------------------------------------------------------------------------
+  function initCertCarousel() {
+    $$('.ald-certs-grid').forEach((grid) => {
+      if (grid.parentElement && grid.parentElement.classList.contains('ald-certs-carousel')) return;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'ald-certs-carousel';
+      grid.parentNode.insertBefore(wrapper, grid);
+      wrapper.appendChild(grid);
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'ald-certs-nav ald-certs-nav--prev';
+      prevBtn.setAttribute('aria-label', 'Scroll certificates left');
+      prevBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'ald-certs-nav ald-certs-nav--next';
+      nextBtn.setAttribute('aria-label', 'Scroll certificates right');
+      nextBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+
+      wrapper.appendChild(prevBtn);
+      wrapper.appendChild(nextBtn);
+
+      const getStep = () => {
+        const firstCard = $('.ald-cert-card', grid);
+        if (!firstCard) return 320;
+        const styles = window.getComputedStyle(grid);
+        const gap = parseFloat(styles.columnGap || styles.gap || '24') || 24;
+        return firstCard.getBoundingClientRect().width + gap;
+      };
+
+      const updateNavState = () => {
+        const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+        prevBtn.disabled = grid.scrollLeft <= 2;
+        nextBtn.disabled = grid.scrollLeft >= maxScroll - 2;
+      };
+
+      prevBtn.addEventListener('click', () => {
+        grid.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        grid.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+
+      grid.addEventListener('scroll', updateNavState, { passive: true });
+      window.addEventListener('resize', updateNavState);
+      requestAnimationFrame(updateNavState);
+    });
+  }
+
   function initCertLightbox() {
     const cards = $$('.ald-cert-card[data-cert-src]');
     if (!cards.length) return;

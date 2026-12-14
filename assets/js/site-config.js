@@ -6,7 +6,7 @@
  * interactive 3D Neighborhood Home as the main landing page and show
  * "3D Home" in the navigation bar.
  */
-const ENABLE_3D_HOME = true;
+const ENABLE_3D_HOME = false;
 
 window.NASAV_ENABLE_3D_HOME = ENABLE_3D_HOME;
 
