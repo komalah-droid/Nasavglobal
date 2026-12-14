@@ -427,14 +427,13 @@ button, input, select, textarea {
 }
 
 .brand-logo-img {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
-  background: #FFF;
-  padding: 3px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--slate-200);
+  background: transparent;
+  padding: 0;
+  border: none;
+  box-shadow: none;
 }
 
 .brand-text {

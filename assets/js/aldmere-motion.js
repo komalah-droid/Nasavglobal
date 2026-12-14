@@ -151,9 +151,9 @@
         }
       });
 
-      const zoomTarget = mediaImg || mediaWrap;
+      const zoomTarget = mediaImg || (hero.classList.contains('ald-hero--sky') ? null : mediaWrap);
       if (zoomTarget) {
-        tl.fromTo(zoomTarget, { scale: 1.18 }, { scale: 1, duration: 2.1, ease: 'expo.out' }, 0.05);
+        tl.fromTo(zoomTarget, { scale: 1.12 }, { scale: 1, duration: 2.0, ease: 'expo.out' }, 0.05);
       }
       tl.to(shutters, { scaleY: 0, duration: 1.35, stagger: 0.11, ease: 'expo.inOut' }, 0.05);
 
@@ -170,7 +170,7 @@
       const parallaxTarget = mediaImg || mediaWrap;
       if (parallaxTarget) {
         gsap.to(parallaxTarget, {
-          yPercent: 16,
+          yPercent: hero.classList.contains('ald-hero--sky') ? 8 : 16,
           ease: 'none',
           scrollTrigger: {
             trigger: hero,

@@ -32,9 +32,11 @@ html.lenis,
 html.lenis body {
   height: auto;
 }
+
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
 .lenis.lenis-stopped {
   overflow: hidden;
 }
@@ -230,14 +232,17 @@ body.ald-page h4 {
 }
 
 @media (hover: hover) and (pointer: fine) {
+
   .ald-btn:hover .ald-btn-text,
   .ald-btn:focus-visible .ald-btn-text {
     transform: translateY(-100%);
   }
+
   .ald-btn:hover .ald-arrow:not(.is-next),
   .ald-btn:focus-visible .ald-arrow:not(.is-next) {
     transform: translate(165%, -165%);
   }
+
   .ald-btn:hover .ald-arrow.is-next,
   .ald-btn:focus-visible .ald-arrow.is-next {
     transform: translate(0, 0);
@@ -320,13 +325,26 @@ body.ald-page h4 {
 }
 
 .ald-brand-logo {
-  width: 38px;
-  height: 38px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
-  border-radius: 8px;
-  background: #FFFFFF;
-  padding: 3px;
-  box-shadow: 0 2px 8px rgba(10, 27, 61, 0.08);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 4px rgba(10, 27, 61, 0.14));
+  transition: transform 0.3s var(--ald-ease-out), filter 0.3s ease;
+}
+
+.ald-nav.is-over-hero:not(.is-solid) .ald-brand-logo {
+  filter: drop-shadow(0 2px 8px rgba(10, 27, 61, 0.35));
+}
+
+@media (max-width: 768px) {
+  .ald-brand-logo {
+    width: 46px;
+    height: 46px;
+  }
 }
 
 .ald-brand-name {
@@ -439,6 +457,7 @@ body.ald-page h4 {
 }
 
 @media (max-width: 991px) {
+
   .ald-nav-links,
   .ald-phone-pill {
     display: none;
@@ -466,9 +485,12 @@ body.ald-page h4 {
 }
 
 .ald-hero--sky {
-  align-items: center;
-  padding-top: 7.5rem;
-  padding-bottom: clamp(3rem, 5vw, 4.75rem);
+  height: clamp(540px, 52vw, 700px);
+  min-height: 540px;
+  display: flex;
+  align-items: stretch;
+  padding-top: 7.25rem;
+  padding-bottom: clamp(2.25rem, 3.5vw, 3.5rem);
 }
 
 .ald-hero-media {
@@ -488,55 +510,11 @@ body.ald-page h4 {
 }
 
 .ald-hero--sky .ald-hero-media {
-  background: #3B82F6;
+  background: #4299E1;
 }
 
-.ald-hero-slide {
-  position: absolute;
-  inset: -4% -3%;
-  width: 106%;
-  height: 108%;
-  opacity: 0;
-  z-index: 0;
-  will-change: transform, opacity;
-  transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.ald-hero-slide.is-active {
-  opacity: 1;
-  z-index: 1;
-}
-
-.ald-hero-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 72% 30%;
-  animation: aldSkyKenBurns 13s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.ald-hero-slide--2 img {
-  animation-name: aldSkyKenBurnsAlt;
-  animation-delay: -6.5s;
-}
-
-@keyframes aldSkyKenBurns {
-  0% {
-    transform: scale(1.02) translate3d(0%, 0%, 0);
-  }
-  100% {
-    transform: scale(1.1) translate3d(-1.8%, -1.2%, 0);
-  }
-}
-
-@keyframes aldSkyKenBurnsAlt {
-  0% {
-    transform: scale(1.08) translate3d(-1.4%, -0.8%, 0);
-  }
-  100% {
-    transform: scale(1.01) translate3d(0.8%, 0.6%, 0);
-  }
+.ald-hero--sky .ald-hero-media img {
+  object-position: 78% 28%;
 }
 
 .ald-hero-scrim {
@@ -550,8 +528,8 @@ body.ald-page h4 {
 
 .ald-hero--sky .ald-hero-scrim {
   background:
-    linear-gradient(90deg, rgba(8, 38, 92, 0.68) 0%, rgba(8, 38, 92, 0.34) 44%, rgba(8, 38, 92, 0.04) 76%),
-    linear-gradient(180deg, rgba(8, 38, 92, 0.32) 0%, rgba(8, 38, 92, 0.04) 45%, rgba(8, 38, 92, 0.28) 100%);
+    linear-gradient(90deg, rgba(11, 66, 145, 0.42) 0%, rgba(11, 66, 145, 0.16) 42%, rgba(11, 66, 145, 0) 68%),
+    linear-gradient(180deg, rgba(11, 66, 145, 0.18) 0%, rgba(11, 66, 145, 0) 40%, rgba(11, 66, 145, 0.28) 100%);
 }
 
 .ald-hero-shade {
@@ -589,15 +567,6 @@ body.ald-page h4 {
   align-items: end;
 }
 
-.ald-hero--sky .ald-hero-grid {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 1.35rem;
-  width: 100%;
-}
-
 .ald-hero-kicker {
   display: inline-flex;
   align-items: center;
@@ -632,22 +601,12 @@ body.ald-page h4 {
   margin-bottom: 0;
 }
 
-.ald-hero--sky .ald-hero-title {
-  max-width: 12ch;
-  text-shadow: 0 2px 22px rgba(6, 40, 96, 0.28);
-}
-
 .ald-hero-intro {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
   padding-bottom: 0.35rem;
-}
-
-.ald-hero--sky .ald-hero-intro {
-  gap: 1.15rem;
-  max-width: 32rem;
 }
 
 .ald-hero-desc {
@@ -663,34 +622,74 @@ body.ald-page h4 {
   gap: 0.75rem;
 }
 
+.ald-hero--sky .ald-hero-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+  flex: 1;
+  gap: 2.5rem;
+}
+
+.ald-hero--sky .ald-hero-title {
+  max-width: 14ch;
+  font-size: clamp(2.1rem, 1.55rem + 2.6vw, 3.65rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-shadow: 0 2px 24px rgba(10, 44, 102, 0.22);
+}
+
+.ald-hero--sky .ald-hero-intro {
+  max-width: 34rem;
+  gap: 1.25rem;
+  padding-bottom: 0;
+}
+
+.ald-hero--sky .ald-hero-desc {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(0.98rem, 0.94rem + 0.22vw, 1.08rem);
+  line-height: 1.5;
+  max-width: 36ch;
+  text-shadow: 0 1px 12px rgba(10, 44, 102, 0.22);
+}
+
 @media (max-width: 991px) {
   .ald-hero {
     min-height: 86svh;
     padding-top: 7.5rem;
   }
+
   .ald-hero-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+
   .ald-hero--sky {
-    min-height: 92svh;
-    align-items: flex-end;
-    padding-top: 7.15rem;
-    padding-bottom: 3rem;
+    height: auto;
+    min-height: 82svh;
+    align-items: stretch;
+    padding-top: 6.25rem;
+    padding-bottom: 2.5rem;
   }
+
   .ald-hero--sky .ald-hero-media img,
   .ald-hero-slide img {
-    object-position: 66% 24%;
+    object-position: 68% 24%;
   }
+
   .ald-hero--sky .ald-hero-scrim {
     background:
-      linear-gradient(180deg, rgba(8, 38, 92, 0.32) 0%, rgba(8, 38, 92, 0.16) 45%, rgba(8, 38, 92, 0.82) 100%);
+      linear-gradient(180deg, rgba(8, 38, 92, 0.45) 0%, rgba(8, 38, 92, 0.14) 44%, rgba(8, 38, 92, 0.78) 100%);
   }
+
   .ald-hero--sky .ald-hero-grid {
-    gap: 1.15rem;
+    gap: 2rem;
   }
+
   .ald-hero--sky .ald-hero-title {
-    max-width: 11ch;
+    max-width: 13ch;
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 2.75rem);
   }
 }
 
@@ -797,7 +796,7 @@ body.ald-page h4 {
 .ald-statement-section {
   position: relative;
   z-index: 4;
-  padding: var(--ald-section-space) 0;
+  padding: clamp(3.25rem, 2.5rem + 3vw, 5.25rem) 0;
   background-color: var(--ald-surface);
   border-bottom: 1px solid var(--ald-border);
 }
@@ -806,13 +805,10 @@ body.ald-page h4 {
   display: grid;
   grid-template-columns: 0.7fr 1.3fr;
   gap: 2rem;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
   align-items: start;
-}
-
-.ald-stats-bar:has(+ [data-ald-rise]) {
-  padding-bottom: clamp(2.5rem, 4vw, 4.25rem);
-  margin-bottom: clamp(2.5rem, 4vw, 4.25rem);
-  border-bottom: 1px solid var(--ald-border);
 }
 
 .ald-stats-grid {
@@ -878,11 +874,13 @@ body.ald-page h4 {
   .ald-stats-bar {
     grid-template-columns: 1fr;
   }
+
   .ald-stats-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
   }
 }
+
 @media (max-width: 560px) {
   .ald-stats-grid {
     grid-template-columns: 1fr;
@@ -1075,10 +1073,12 @@ body.ald-page h4 {
     flex-direction: column;
     min-height: 0;
   }
+
   .ald-panel {
     min-height: 120px;
     flex: none !important;
   }
+
   .ald-panel.is-open {
     min-height: 340px;
   }
@@ -1167,6 +1167,7 @@ body.ald-page h4 {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1225,19 +1226,13 @@ body.ald-page h4 {
   position: relative;
   aspect-ratio: 16 / 11;
   overflow: hidden;
-  filter: grayscale(0.85) brightness(0.94);
-  transition: filter 0.75s cubic-bezier(0.77, 0, 0.175, 1);
-}
-
-.ald-media-card.is-active .ald-media-frame,
-.ald-media-card:hover .ald-media-frame {
-  filter: grayscale(0) brightness(1);
 }
 
 .ald-media-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 24%;
   will-change: transform;
 }
 
@@ -1267,12 +1262,15 @@ body.ald-page h4 {
   .ald-showcase {
     grid-template-columns: 1fr;
   }
+
   .ald-showcase-sticky {
     display: none;
   }
+
   .ald-media-frame {
     filter: none;
   }
+
   .ald-media-mobile-body {
     display: block;
   }
@@ -1388,6 +1386,7 @@ body.ald-page h4 {
   .ald-process-layout {
     grid-template-columns: 1fr;
   }
+
   .ald-process-side {
     position: static;
   }
@@ -1532,6 +1531,7 @@ body.ald-page h4 {
   .ald-faq-layout {
     grid-template-columns: 1fr;
   }
+
   .ald-faq-side {
     position: static;
   }
@@ -1578,6 +1578,7 @@ body.ald-page h4 {
 }
 
 @media (max-width: 920px) {
+
   .ald-cards-grid,
   .ald-cards-grid--2 {
     grid-template-columns: 1fr;
@@ -1691,7 +1692,61 @@ body.ald-page h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 24%;
   will-change: transform;
+}
+
+.ald-split-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.ald-split-gallery-tile {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.3;
+  box-shadow: 0 20px 40px -24px rgba(10, 27, 61, 0.18);
+  background: var(--ald-surface-muted);
+}
+
+.ald-split-gallery-tile--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.ald-split-gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.65s var(--ald-ease-out);
+}
+
+.ald-split-gallery-tile:hover img {
+  transform: scale(1.04);
+}
+
+.ald-split-gallery-cap {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(10, 27, 61, 0.76);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 560px) {
+  .ald-split-gallery {
+    gap: 0.65rem;
+  }
 }
 
 .ald-mini-features {
@@ -1730,9 +1785,11 @@ body.ald-page h4 {
   .ald-split {
     grid-template-columns: 1fr;
   }
+
   .ald-split--reverse .ald-split-media {
     order: 0;
   }
+
   .ald-mini-features {
     grid-template-columns: 1fr;
   }
@@ -1742,7 +1799,7 @@ body.ald-page h4 {
    11. Signature Vivid Royal-Blue Aldmere Footer & Giant Rising Wordmark
    ========================================================================== */
 .ald-footer {
-  background-color: var(--ald-accent);
+  background: linear-gradient(160deg, #1548B8 0%, #0D3594 55%, #092978 100%);
   color: #FFFFFF;
   padding: clamp(4.5rem, 6vw, 7rem) 0 2rem;
   overflow: hidden;
@@ -1874,12 +1931,14 @@ body.ald-page h4 {
   .ald-footer-top {
     grid-template-columns: 1fr;
   }
+
   .ald-footer-mid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 560px) {
+
   .ald-footer-mid,
   .ald-footer-cols {
     grid-template-columns: 1fr;
