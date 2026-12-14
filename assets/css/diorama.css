@@ -1,0 +1,769 @@
+/* ==========================================================================
+   Nasav Global — Emons-Inspired Full-Canvas Architectural Studio 3D Layout
+   ========================================================================== */
+
+.emons-home-body {
+  background: #ECEEF2;
+}
+
+/* Slim Architectural Top Navbar */
+.emons-navbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.emons-navbar .navbar {
+  height: 72px;
+}
+
+.emons-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1.2rem;
+  border-radius: 6px;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background 0.2s ease, transform 0.16s ease;
+}
+
+.emons-nav-cta:hover {
+  background: #1D4ED8;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Full-Screen Scroll-Glide Track (Nothing Below Canvas) */
+.hero-scroll-track {
+  position: relative;
+  width: 100%;
+  height: 430vh;
+  background: #ECEEF2;
+}
+
+.hero-sticky-viewport {
+  position: sticky;
+  top: 72px;
+  width: 100%;
+  height: calc(100vh - 72px);
+  height: calc(100dvh - 72px);
+  min-height: 540px;
+  overflow: hidden;
+  background: #ECEEF2;
+}
+
+/* Bright Architectural Studio Stage */
+.diorama-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 60% 44%, #FAFAFB 0%, #EFEFF2 54%, #E3E5EA 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.45s ease;
+}
+
+.diorama-stage.evening-mode {
+  background:
+    radial-gradient(circle at 60% 44%, #272252 0%, #151436 56%, #0B0B20 100%);
+}
+
+.diorama-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  z-index: 1;
+}
+
+.diorama-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.diorama-canvas-wrap.is-hovering {
+  cursor: pointer;
+}
+
+.diorama-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Top-Left Animated Interactive Indicator */
+.diorama-hud-topleft {
+  position: absolute;
+  top: 1.25rem;
+  left: clamp(1.25rem, 3.2vw, 2.5rem);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.diorama-interactive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.92rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  color: #1E293B;
+  font-size: 0.76rem;
+  font-weight: 600;
+  pointer-events: auto;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.diorama-stage.evening-mode .diorama-interactive-badge {
+  background: rgba(15, 23, 62, 0.82);
+  border-color: rgba(147, 197, 253, 0.32);
+  color: #EFF6FF;
+}
+
+.diorama-tap-beacon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.diorama-tap-core {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2563EB;
+}
+
+.diorama-tap-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid #2563EB;
+  animation: dioramaRadar 1.7s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+@keyframes dioramaRadar {
+  0% { transform: scale(0.65); opacity: 0.85; }
+  85%, 100% { transform: scale(2.15); opacity: 0; }
+}
+
+/* Top-Right Studio Micro Controls */
+.diorama-hud-topright {
+  position: absolute;
+  top: 1.25rem;
+  right: clamp(1.25rem, 3.2vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  z-index: 6;
+}
+
+.diorama-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.72rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  color: #334155;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.diorama-icon-btn:hover {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+
+.diorama-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.diorama-stage.evening-mode .diorama-icon-btn {
+  background: rgba(15, 23, 62, 0.82);
+  border-color: rgba(147, 197, 253, 0.3);
+  color: #E2E8F0;
+}
+
+/* Floating 3D-Projected Clickable Room Labels */
+.diorama-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.diorama-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.78rem 0.38rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0F172A;
+  font-family: var(--font-heading);
+  font-size: 0.77rem;
+  font-weight: 700;
+  border: 1.5px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, opacity 0.25s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+  animation: dioramaPinFloat 2.8s ease-in-out infinite;
+}
+
+.diorama-pin:nth-child(2) { animation-delay: 0.4s; }
+.diorama-pin:nth-child(3) { animation-delay: 0.8s; }
+.diorama-pin:nth-child(4) { animation-delay: 1.2s; }
+.diorama-pin:nth-child(5) { animation-delay: 1.6s; }
+
+@keyframes dioramaPinFloat {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -5px; }
+}
+
+.diorama-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-right: 1.5px solid rgba(15, 23, 42, 0.1);
+  border-bottom: 1.5px solid rgba(15, 23, 42, 0.1);
+}
+
+.diorama-pin:hover,
+.diorama-pin:focus-visible,
+.diorama-pin.is-active {
+  background: #2563EB;
+  color: #FFFFFF;
+  border-color: #2563EB;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.36);
+  transform: translate(-50%, -115%) scale(1.07);
+  outline: none;
+  z-index: 6;
+}
+
+.diorama-pin.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.diorama-pin-dot-wrap {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.diorama-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+}
+
+.diorama-pin-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  opacity: 0.55;
+  animation: dioramaRadar 1.9s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.diorama-pin-arrow {
+  font-size: 0.9rem;
+  line-height: 1;
+  opacity: 0.6;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.diorama-pin:hover .diorama-pin-arrow,
+.diorama-pin.is-active .diorama-pin-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   Bottom-Left Emons-Style Clean Editorial Card (Overview + Dynamic Room Info)
+   ========================================================================== */
+.emons-editorial-card {
+  position: absolute;
+  left: clamp(1.25rem, 3.2vw, 2.5rem);
+  bottom: 5.5rem;
+  width: min(415px, calc(100% - 2.5rem));
+  padding: 1.55rem 1.65rem 1.5rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  z-index: 6;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.22s ease, opacity 0.22s ease;
+}
+
+.emons-editorial-card.is-switching {
+  opacity: 0.78;
+  transform: translateY(4px);
+}
+
+.diorama-stage.evening-mode .emons-editorial-card {
+  background: rgba(15, 20, 52, 0.88);
+  border-color: rgba(147, 197, 253, 0.24);
+  box-shadow: 0 20px 50px rgba(4, 9, 30, 0.45);
+}
+
+.emons-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #2563EB;
+  margin-bottom: 0.55rem;
+}
+
+.diorama-stage.evening-mode .emons-card-kicker {
+  color: #60A5FA;
+}
+
+.emons-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.emons-card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.15vw, 1.95rem);
+  font-weight: 500;
+  color: #0F172A;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.75rem;
+}
+
+.diorama-stage.evening-mode .emons-card-title {
+  color: #FFFFFF;
+}
+
+.emons-card-desc {
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: #475569;
+  margin-bottom: 0.9rem;
+}
+
+.diorama-stage.evening-mode .emons-card-desc {
+  color: #CBD5E1;
+}
+
+.emons-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-bottom: 1.1rem;
+}
+
+.emons-badge {
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.08);
+  color: #1E40AF;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+}
+
+.diorama-stage.evening-mode .emons-badge {
+  background: rgba(59, 130, 246, 0.2);
+  color: #DBEAFE;
+  border-color: rgba(147, 197, 253, 0.3);
+}
+
+.emons-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.emons-card-legal {
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.69rem;
+  line-height: 1.45;
+  color: #64748B;
+}
+
+.emons-card-legal strong {
+  color: #334155;
+}
+
+.diorama-stage.evening-mode .emons-card-legal {
+  border-top-color: rgba(148, 163, 184, 0.22);
+  color: #94A3B8;
+}
+
+.diorama-stage.evening-mode .emons-card-legal strong {
+  color: #E2E8F0;
+}
+
+.emons-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.emons-pill:hover {
+  transform: translateY(-1px);
+}
+
+.emons-pill--primary {
+  background: #2563EB;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+}
+
+.emons-pill--primary:hover {
+  background: #1D4ED8;
+  color: #FFFFFF;
+}
+
+.emons-pill--accent {
+  background: #16A34A;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
+}
+
+.emons-pill--accent:hover {
+  background: #15803D;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Bottom Bar: Numbered Chapter Stepper (Left) + Enter Website CTA (Right)
+   ========================================================================== */
+.emons-bottom-bar {
+  position: absolute;
+  left: clamp(1.25rem, 3.2vw, 2.5rem);
+  right: clamp(1.25rem, 3.2vw, 2.5rem);
+  bottom: 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.emons-stepper-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: calc(100% - 175px);
+  pointer-events: auto;
+}
+
+.emons-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.emons-stepper::-webkit-scrollbar {
+  display: none;
+}
+
+.emons-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  height: 40px;
+  padding: 0 0.72rem;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #475569;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.emons-step-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.emons-step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.06);
+  font-size: 0.85rem;
+}
+
+.emons-step-label {
+  display: none;
+}
+
+.emons-step-btn:hover {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+.emons-step-btn.is-active {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #2563EB;
+  padding: 0 0.95rem 0 0.72rem;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.16);
+}
+
+.emons-step-btn.is-active .emons-step-num {
+  color: #2563EB;
+  opacity: 1;
+}
+
+.emons-step-btn.is-active .emons-step-icon {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.emons-step-btn.is-active .emons-step-label {
+  display: inline;
+}
+
+.diorama-stage.evening-mode .emons-step-btn {
+  background: rgba(15, 23, 62, 0.82);
+  border-color: rgba(147, 197, 253, 0.25);
+  color: #CBD5E1;
+}
+
+.diorama-stage.evening-mode .emons-step-btn.is-active {
+  background: #2563EB;
+  border-color: #60A5FA;
+  color: #FFFFFF;
+}
+
+.diorama-stage.evening-mode .emons-step-btn.is-active .emons-step-num {
+  color: #DBEAFE;
+}
+
+/* Thin Scroll-Glide Progress Track under Stepper */
+.emons-glide-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.diorama-stage.evening-mode .emons-glide-track {
+  background: rgba(147, 197, 253, 0.22);
+}
+
+.emons-glide-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background: #2563EB;
+  transition: width 0.08s linear;
+}
+
+/* Bottom-Right Enter Website Pill (matches Emons Discover pill) */
+.emons-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 40px;
+  padding: 0 1.2rem;
+  border-radius: 9999px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: background 0.2s ease, transform 0.18s ease;
+}
+
+.emons-enter-btn:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.emons-enter-arrow {
+  transition: transform 0.2s ease;
+}
+
+.emons-enter-btn:hover .emons-enter-arrow {
+  transform: translateX(3px);
+}
+
+/* Loading State */
+.diorama-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #EFEFF2;
+  color: #1E293B;
+  z-index: 10;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.diorama-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.diorama-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(37, 99, 235, 0.2);
+  border-top-color: #2563EB;
+  animation: dioramaSpin 0.85s linear infinite;
+}
+
+@keyframes dioramaSpin {
+  to { transform: rotate(360deg); }
+}
+
+.diorama-loader-text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+  .emons-editorial-card {
+    bottom: 5.2rem;
+    padding: 1.15rem 1.2rem;
+    width: calc(100% - 2rem);
+    left: 1rem;
+  }
+
+  .emons-card-title {
+    font-size: 1.32rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .emons-card-desc {
+    font-size: 0.8rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .emons-card-badges {
+    margin-bottom: 0.75rem;
+  }
+
+  .emons-bottom-bar {
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.9rem;
+    gap: 0.6rem;
+  }
+
+  .emons-stepper-wrap {
+    max-width: calc(100% - 140px);
+  }
+
+  .diorama-hud-topleft {
+    left: 1rem;
+    top: 0.85rem;
+  }
+
+  .diorama-hud-topright {
+    right: 1rem;
+    top: 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-scroll-track {
+    height: 350vh;
+  }
+
+  .diorama-interactive-badge span:last-child {
+    font-size: 0.68rem;
+  }
+
+  .diorama-hud-topright {
+    top: 3.35rem;
+  }
+
+  .emons-enter-btn {
+    padding: 0 0.95rem;
+    font-size: 0.76rem;
+  }
+}

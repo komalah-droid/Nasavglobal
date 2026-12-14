@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agensi Pekerjaan Nasav Global Sdn. Bhd. | Licensed Maid & Domestic Care Agency Malaysia</title>
+  <meta name="description" content="AGENSI PEKERJAAN NASAV GLOBAL SDN. BHD. (202401009745 (1555595-K)) is a licensed Malaysian employment agency at Bandar Sri Damansara, Kuala Lumpur connecting homes with vetted, trained Indonesian and Filipino domestic helpers.">
+  <meta name="keywords" content="maid agency malaysia, agensi pekerjaan kuala lumpur, hire maid malaysia, indonesian maid, filipino helper, elderly care maid, childcare nanny malaysia, fomema maid permit">
+  <meta property="og:title" content="Agensi Pekerjaan Nasav Global | Licensed Domestic Helper Agency">
+  <meta property="og:description" content="Connecting Malaysian families with trusted, vetted & caring domestic helpers. JTK & Immigration approved.">
+  <meta property="og:image" content="assets/images/hero-caregiver.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/diorama.css?v=3">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="emons-home-body">
+
+  <!-- Clean Minimal Studio Top Navbar -->
+  <header class="navbar-wrapper emons-navbar">
+    <div class="container navbar">
+      <a href="home-3d.html" class="brand-logo" id="brandLogo">
+        <img src="assets/logos/nasav-logo.png" alt="Agensi Pekerjaan Nasav Global Logo" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="brand-name">Nasav Global</span>
+          <span class="brand-sub">Agensi Pekerjaan Sdn. Bhd.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="agency.html" class="nav-link">Agency Overview</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="agency.html#timelineSection" class="nav-link">Hiring Process</a></li>
+          <li><a href="faq.html" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="navbar-actions">
+        <a href="tel:014-3332566" class="phone-quick-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>014-333 2566</span>
+        </a>
+        <a href="https://wa.me/60143332566?text=Hello%20Nasav%20Global,%20I%20would%20like%20to%20inquire%20about%20hiring%20a%20domestic%20helper" target="_blank" class="emons-nav-cta" id="navHireBtn">
+          <span>Helper Inquiry</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggleBtn" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <div class="modal-overlay" id="mobileNav">
+    <div class="modal-content" style="max-width: 320px; height: 100vh; max-height: 100vh; border-radius: 0; margin-left: auto; padding: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div class="brand-text">
+          <span class="brand-name">Nasav Global</span>
+          <span class="brand-sub">Licensed Maid Agency</span>
+        </div>
+        <button class="modal-close" id="mobileNavClose">&times;</button>
+      </div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem; font-size: 1.05rem; font-weight: 600;">
+        <li><a href="agency.html" style="color: var(--primary-navy);">Enter Agency Overview</a></li>
+        <li><a href="services.html">Services &amp; Specialities</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="agency.html#timelineSection">7-Stage Hiring Process</a></li>
+        <li><a href="faq.html">FAQ Knowledge Base</a></li>
+      </ul>
+      <div style="margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <a href="https://wa.me/60143332566" target="_blank" class="btn btn-whatsapp" style="width: 100%;">
+          Chat on WhatsApp
+        </a>
+        <a href="tel:0143332566" class="btn btn-secondary" style="width: 100%;">
+          Call: 014-333 2566
+        </a>
+      </div>
+      <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--slate-200); font-size: 0.78rem; color: var(--slate-500); line-height: 1.55;">
+        <strong style="color: var(--slate-800); display: block;">AGENSI PEKERJAAN NASAV GLOBAL SDN. BHD.</strong>
+        <span>Reg. No.: 202401009745 (1555595-K)</span><br>
+        <span>No. 11-2, Jalan Cempaka 12/2, Bandar Sri Damansara, 52200 Kuala Lumpur, Malaysia</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pure Full-Canvas Scroll-Glide 3D Experience (Nothing Below Until User Enters Site) -->
+  <main>
+    <section class="hero-scroll-track" id="heroDioramaSection" aria-label="Interactive 3D Nasav Global Home Tour">
+      <div class="hero-sticky-viewport">
+        <div class="diorama-stage diorama-stage--studio" id="dioramaStage">
+          <!-- Full-Viewport Isometric WebGL Canvas -->
+          <div class="diorama-canvas-wrap" id="dioramaCanvasWrap"></div>
+
+          <!-- 3D-Projected Clickable Room Labels -->
+          <div class="diorama-pins-layer" id="dioramaPins"></div>
+
+          <!-- Top-Left Animated Interactive Indicator -->
+          <div class="diorama-hud-topleft">
+            <div class="diorama-interactive-badge" id="dioramaInteractiveBadge" aria-live="polite">
+              <span class="diorama-tap-beacon" aria-hidden="true">
+                <span class="diorama-tap-ring"></span>
+                <span class="diorama-tap-core"></span>
+              </span>
+              <span>Scroll to glide across the city • Click any home label</span>
+            </div>
+          </div>
+
+          <!-- Top-Right Subtle Studio Controls -->
+          <div class="diorama-hud-topright">
+            <button type="button" class="diorama-icon-btn" id="dioramaZoomInBtn" title="Zoom In" aria-label="Zoom in">＋</button>
+            <button type="button" class="diorama-icon-btn" id="dioramaZoomOutBtn" title="Zoom Out" aria-label="Zoom out">－</button>
+            <button type="button" class="diorama-icon-btn" id="dioramaLightingBtn" title="Toggle Studio / Evening Lighting">
+              <span>🌙</span><span>Evening</span>
+            </button>
+            <button type="button" class="diorama-icon-btn" id="dioramaResetBtn" title="Reset Camera View">
+              <span>↺</span><span>Reset</span>
+            </button>
+          </div>
+
+          <!-- Bottom-Left Emons-Style Clean Editorial Card (Overview + Dynamic Room Service Panel) -->
+          <article class="emons-editorial-card" id="dioramaEditorialCard" aria-live="polite">
+            <div class="emons-card-kicker" id="dioramaCardKicker">
+              <span class="emons-kicker-dot"></span>
+              <span id="dioramaInfoTag">JTK &amp; Immigration Licensed Agency</span>
+            </div>
+
+            <h1 class="emons-card-title" id="dioramaInfoTitle">
+              Nasav Global — your trusted domestic care agency
+            </h1>
+
+            <p class="emons-card-desc" id="dioramaInfoDesc">
+              Licensed Malaysian employment agency connecting families with vetted Indonesian &amp; Filipino helpers for cooking, housekeeping, laundry, childcare &amp; elderly care — with complete visa &amp; FOMEMA processing.
+            </p>
+
+            <div class="emons-card-badges" id="dioramaInfoBadges">
+              <span class="emons-badge">✓ JTKSM Licensed</span>
+              <span class="emons-badge">✓ Vetted Helpers</span>
+              <span class="emons-badge">✓ Full Permit &amp; FOMEMA</span>
+            </div>
+
+            <div class="emons-card-actions">
+              <a href="services.html" class="emons-pill emons-pill--primary" id="dioramaInfoServiceLink">
+                <span id="dioramaSecondaryLabel">Services overview</span>
+              </a>
+              <a href="https://wa.me/60143332566?text=Hello%2C%20I%20am%20interested%20in%20hiring%20a%20maid%20through%20Nasav%20Global!" target="_blank" class="emons-pill emons-pill--accent" id="dioramaInfoWhatsapp">
+                <span id="dioramaInfoCtaLabel">Hire a maid now</span>
+              </a>
+            </div>
+
+            <div class="emons-card-legal">
+              <strong>AGENSI PEKERJAAN NASAV GLOBAL SDN. BHD.</strong> • Reg. No. 202401009745 (1555595-K)<br>
+              No. 11-2, Jalan Cempaka 12/2, Bandar Sri Damansara, 52200 Kuala Lumpur, Malaysia
+            </div>
+          </article>
+
+          <!-- Bottom Bar: Emons Numbered Chapter Stepper (Left) + Enter Website CTA (Right) -->
+          <div class="emons-bottom-bar">
+            <div class="emons-stepper-wrap">
+              <div class="emons-stepper" role="tablist" aria-label="Home care rooms">
+                <button type="button" class="emons-step-btn is-active" data-zone="overview" aria-label="00 City View">
+                  <span class="emons-step-num">00</span>
+                  <span class="emons-step-icon" aria-hidden="true">🏘️</span>
+                  <span class="emons-step-label">City View</span>
+                </button>
+                <button type="button" class="emons-step-btn" data-zone="kitchen" aria-label="01 Kitchen & Cooking">
+                  <span class="emons-step-num">01</span>
+                  <span class="emons-step-icon" aria-hidden="true">🍳</span>
+                  <span class="emons-step-label">Kitchen</span>
+                </button>
+                <button type="button" class="emons-step-btn" data-zone="cleaning" aria-label="02 House Cleaning">
+                  <span class="emons-step-num">02</span>
+                  <span class="emons-step-icon" aria-hidden="true">🧹</span>
+                  <span class="emons-step-label">Cleaning</span>
+                </button>
+                <button type="button" class="emons-step-btn" data-zone="laundry" aria-label="03 Laundry & Ironing">
+                  <span class="emons-step-num">03</span>
+                  <span class="emons-step-icon" aria-hidden="true">🧺</span>
+                  <span class="emons-step-label">Laundry</span>
+                </button>
+                <button type="button" class="emons-step-btn" data-zone="childcare" aria-label="04 Childcare">
+                  <span class="emons-step-num">04</span>
+                  <span class="emons-step-icon" aria-hidden="true">🧸</span>
+                  <span class="emons-step-label">Childcare</span>
+                </button>
+                <button type="button" class="emons-step-btn" data-zone="elderly" aria-label="05 Elderly Care">
+                  <span class="emons-step-num">05</span>
+                  <span class="emons-step-icon" aria-hidden="true">💛</span>
+                  <span class="emons-step-label">Elderly</span>
+                </button>
+              </div>
+              <div class="emons-glide-track" aria-hidden="true">
+                <div class="emons-glide-fill" id="dioramaGlideFill"></div>
+              </div>
+            </div>
+
+            <a href="agency.html" class="emons-enter-btn" id="enterSiteBtn">
+              <span>Enter Website</span>
+              <span class="emons-enter-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Initial Loader -->
+          <div class="diorama-loader" id="dioramaLoader">
+            <div class="diorama-spinner"></div>
+            <div class="diorama-loader-text" id="dioramaLoaderText">Loading Interactive 3D City Neighborhood...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Fail-safe so the loader never gets stuck if opened via file:// or if CDN is slow
+    setTimeout(function () {
+      if (window.__nasavDioramaReady) return;
+      var loader = document.getElementById('dioramaLoader');
+      var txt = document.getElementById('dioramaLoaderText');
+      if (window.location.protocol === 'file:' && txt) {
+        txt.innerHTML = '3D mode needs a local server. Open <strong>http://localhost:8080</strong> or click <strong>Enter Website →</strong> below.';
+      }
+      if (loader) {
+        setTimeout(function () { loader.classList.add('is-hidden'); }, 1500);
+      }
+    }, 4500);
+  </script>
+  <script type="module" src="assets/js/home-diorama.js?v=3"></script>
+</body>
+</html>

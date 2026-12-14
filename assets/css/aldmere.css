@@ -1,0 +1,1887 @@
+/* ==========================================================================
+   AGENSI PEKERJAAN NASAV GLOBAL SDN. BHD.
+   Aldmere-Inspired Editorial Design & Motion Architecture
+   ========================================================================== */
+
+body.ald-page {
+  --ald-surface: #F7F9FC;
+  --ald-surface-card: #FFFFFF;
+  --ald-surface-muted: #EDF1F7;
+  --ald-surface-soft-blue: #DCE9FB;
+  --ald-ink: #0A1B3D;
+  --ald-ink-secondary: #5B6478;
+  --ald-ink-muted: #8790A3;
+  --ald-accent: #1F5BFF;
+  --ald-accent-hover: #1749D6;
+  --ald-whatsapp: #0D9488;
+  --ald-border: rgba(10, 27, 61, 0.09);
+  --ald-border-strong: rgba(10, 27, 61, 0.16);
+  --ald-gutter: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  --ald-section-space: clamp(5rem, 3.8rem + 5.5vw, 8.75rem);
+  --ald-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ald-ease-panel: cubic-bezier(0.76, 0.14, 0.13, 1);
+  --ald-ease-btn: cubic-bezier(0.76, 0, 0.24, 1);
+
+  background-color: var(--ald-surface);
+  color: var(--ald-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body.ald-page h1,
+body.ald-page h2,
+body.ald-page h3,
+body.ald-page h4 {
+  color: var(--ald-ink);
+  font-family: var(--font-heading);
+  letter-spacing: -0.035em;
+}
+
+.ald-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding-left: var(--ald-gutter);
+  padding-right: var(--ald-gutter);
+}
+
+/* Typography Scale */
+.ald-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ald-accent);
+  margin-bottom: 1rem;
+}
+
+.ald-eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ald-h2 {
+  font-size: clamp(2.35rem, 1.7rem + 3.2vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+  margin-bottom: 1rem;
+}
+
+.ald-h3 {
+  font-size: clamp(1.65rem, 1.35rem + 1.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.ald-lead {
+  font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.18rem);
+  line-height: 1.62;
+  color: var(--ald-ink-secondary);
+  max-width: 56ch;
+}
+
+/* ==========================================================================
+   1. Signature Dual-Label + Diagonal-Arrow Pill Button (.ald-btn)
+   ========================================================================== */
+.ald-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.95rem;
+  padding: 0.38rem 0.42rem 0.38rem 1.25rem;
+  border-radius: 999px;
+  background-color: var(--ald-accent);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+}
+
+.ald-btn--lg {
+  min-height: 3.35rem;
+  padding: 0.44rem 0.48rem 0.44rem 1.5rem;
+  font-size: 1rem;
+  gap: 0.9rem;
+}
+
+.ald-btn--white {
+  background-color: #FFFFFF;
+  color: var(--ald-ink);
+}
+
+.ald-btn--ghost-light {
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ald-btn--ghost-light:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+.ald-btn--outline {
+  background-color: transparent;
+  color: var(--ald-ink);
+  border-color: var(--ald-border-strong);
+}
+
+.ald-btn--outline:hover {
+  background-color: var(--ald-surface-card);
+  border-color: var(--ald-accent);
+  color: var(--ald-ink);
+}
+
+.ald-btn-label {
+  position: relative;
+  display: block;
+  height: 1.32em;
+  line-height: 1.32;
+  overflow: hidden;
+}
+
+.ald-btn-text {
+  display: block;
+  transition: transform 0.46s var(--ald-ease-btn);
+  will-change: transform;
+}
+
+.ald-btn-circle {
+  position: relative;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: var(--ald-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s var(--ald-ease-out);
+}
+
+.ald-btn--lg .ald-btn-circle {
+  width: 2.45rem;
+  height: 2.45rem;
+}
+
+.ald-btn--white .ald-btn-circle {
+  background-color: var(--ald-accent);
+  color: #FFFFFF;
+}
+
+.ald-btn--ghost-light .ald-btn-circle {
+  background-color: #FFFFFF;
+  color: var(--ald-ink);
+}
+
+.ald-btn--outline .ald-btn-circle {
+  background-color: var(--ald-ink);
+  color: #FFFFFF;
+}
+
+.ald-arrow {
+  position: absolute;
+  width: 0.85rem;
+  height: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.46s var(--ald-ease-btn);
+  will-change: transform;
+}
+
+.ald-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ald-arrow.is-next {
+  transform: translate(-165%, 165%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ald-btn:hover .ald-btn-text,
+  .ald-btn:focus-visible .ald-btn-text {
+    transform: translateY(-100%);
+  }
+  .ald-btn:hover .ald-arrow:not(.is-next),
+  .ald-btn:focus-visible .ald-arrow:not(.is-next) {
+    transform: translate(165%, -165%);
+  }
+  .ald-btn:hover .ald-arrow.is-next,
+  .ald-btn:focus-visible .ald-arrow.is-next {
+    transform: translate(0, 0);
+  }
+}
+
+/* Animated Underline Text Link */
+.ald-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ald-accent);
+  position: relative;
+  padding-bottom: 0.15rem;
+}
+
+.ald-text-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 0.4s var(--ald-ease-out);
+}
+
+.ald-text-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   2. Smart Auto-Hide Frosted Glass Navbar (.ald-nav)
+   ========================================================================== */
+.ald-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  padding: 0.9rem 0;
+  background-color: rgba(247, 249, 252, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--ald-border);
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.5s var(--ald-ease-out);
+  will-change: transform;
+}
+
+.ald-nav.is-hidden {
+  transform: translateY(-105%);
+}
+
+.ald-nav.is-over-hero:not(.is-solid) {
+  background-color: transparent;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ald-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.ald-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.ald-brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #FFFFFF;
+  padding: 3px;
+  box-shadow: 0 2px 8px rgba(10, 27, 61, 0.08);
+}
+
+.ald-brand-name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--ald-ink);
+  transition: color 0.35s ease;
+}
+
+.ald-brand-sub {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ald-ink-secondary);
+  transition: color 0.35s ease;
+}
+
+.ald-nav.is-over-hero:not(.is-solid) .ald-brand-name {
+  color: #FFFFFF;
+}
+
+.ald-nav.is-over-hero:not(.is-solid) .ald-brand-sub {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ald-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.ald-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ald-ink);
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.ald-nav-link:hover,
+.ald-nav-link.active {
+  background-color: rgba(10, 27, 61, 0.06);
+  color: var(--ald-accent);
+}
+
+.ald-nav.is-over-hero:not(.is-solid) .ald-nav-link {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ald-nav.is-over-hero:not(.is-solid) .ald-nav-link:hover,
+.ald-nav.is-over-hero:not(.is-solid) .ald-nav-link.active {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ald-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ald-phone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ald-ink);
+  border: 1px solid var(--ald-border-strong);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.ald-phone-pill:hover {
+  border-color: var(--ald-accent);
+  color: var(--ald-accent);
+}
+
+.ald-nav.is-over-hero:not(.is-solid) .ald-phone-pill {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ald-nav.is-over-hero:not(.is-solid) .ald-phone-pill:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.ald-nav.is-over-hero:not(.is-solid) .mobile-toggle {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Keep dropdown crisp inside Aldmere nav */
+.ald-nav .nav-dropdown .dropdown-menu {
+  color: var(--ald-ink);
+  text-align: left;
+}
+
+@media (max-width: 991px) {
+  .ald-nav-links,
+  .ald-phone-pill {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   3. Full-Bleed Sticky Shutter Hero (.ald-hero-wrap)
+   ========================================================================== */
+.ald-hero-wrap {
+  position: relative;
+  background-color: var(--ald-ink);
+  overflow: clip;
+}
+
+.ald-hero {
+  position: relative;
+  min-height: 94svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 8.5rem 0 clamp(3.25rem, 5vw, 5.25rem);
+  color: #FFFFFF;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ald-hero--sky {
+  align-items: center;
+  padding-top: 7.5rem;
+  padding-bottom: clamp(3rem, 5vw, 4.75rem);
+}
+
+.ald-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.ald-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  will-change: transform;
+}
+
+.ald-hero--sky .ald-hero-media {
+  background: #3B82F6;
+}
+
+.ald-hero-slide {
+  position: absolute;
+  inset: -4% -3%;
+  width: 106%;
+  height: 108%;
+  opacity: 0;
+  z-index: 0;
+  will-change: transform, opacity;
+  transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ald-hero-slide.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.ald-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 30%;
+  animation: aldSkyKenBurns 13s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ald-hero-slide--2 img {
+  animation-name: aldSkyKenBurnsAlt;
+  animation-delay: -6.5s;
+}
+
+@keyframes aldSkyKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.8%, -1.2%, 0);
+  }
+}
+
+@keyframes aldSkyKenBurnsAlt {
+  0% {
+    transform: scale(1.08) translate3d(-1.4%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0.8%, 0.6%, 0);
+  }
+}
+
+.ald-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(10, 27, 61, 0.58) 0%, rgba(10, 27, 61, 0.28) 42%, rgba(10, 27, 61, 0.86) 100%),
+    linear-gradient(90deg, rgba(10, 27, 61, 0.72) 0%, rgba(10, 27, 61, 0.15) 70%);
+}
+
+.ald-hero--sky .ald-hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(8, 38, 92, 0.68) 0%, rgba(8, 38, 92, 0.34) 44%, rgba(8, 38, 92, 0.04) 76%),
+    linear-gradient(180deg, rgba(8, 38, 92, 0.32) 0%, rgba(8, 38, 92, 0.04) 45%, rgba(8, 38, 92, 0.28) 100%);
+}
+
+.ald-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-color: #061024;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 4-Strip Shutter Curtain Overlay (hidden by default unless JS activates intro) */
+.ald-hero-shutters {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: none;
+  pointer-events: none;
+}
+
+.ald-hero-shutter {
+  flex: 1;
+  height: 100%;
+  background-color: var(--ald-surface);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.ald-hero-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: end;
+}
+
+.ald-hero--sky .ald-hero-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1.35rem;
+  width: 100%;
+}
+
+.ald-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-bottom: 1.35rem;
+}
+
+.ald-hero-kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #60A5FA;
+}
+
+.ald-hero-title {
+  color: #FFFFFF !important;
+  font-size: clamp(2.65rem, 1.9rem + 3.9vw, 5.35rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  margin-bottom: 0;
+}
+
+.ald-hero--sky .ald-hero-title {
+  max-width: 12ch;
+  text-shadow: 0 2px 22px rgba(6, 40, 96, 0.28);
+}
+
+.ald-hero-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-bottom: 0.35rem;
+}
+
+.ald-hero--sky .ald-hero-intro {
+  gap: 1.15rem;
+  max-width: 32rem;
+}
+
+.ald-hero-desc {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.16rem);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ald-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 991px) {
+  .ald-hero {
+    min-height: 86svh;
+    padding-top: 7.5rem;
+  }
+  .ald-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .ald-hero--sky {
+    min-height: 92svh;
+    align-items: flex-end;
+    padding-top: 7.15rem;
+    padding-bottom: 3rem;
+  }
+  .ald-hero--sky .ald-hero-media img,
+  .ald-hero-slide img {
+    object-position: 66% 24%;
+  }
+  .ald-hero--sky .ald-hero-scrim {
+    background:
+      linear-gradient(180deg, rgba(8, 38, 92, 0.32) 0%, rgba(8, 38, 92, 0.16) 45%, rgba(8, 38, 92, 0.82) 100%);
+  }
+  .ald-hero--sky .ald-hero-grid {
+    gap: 1.15rem;
+  }
+  .ald-hero--sky .ald-hero-title {
+    max-width: 11ch;
+  }
+}
+
+/* ==========================================================================
+   4. Subpage Editorial Opener (.ald-page-opener)
+   ========================================================================== */
+.ald-page-opener {
+  padding: clamp(8.25rem, 7rem + 4vw, 11rem) 0 clamp(3.5rem, 3rem + 2.5vw, 5.25rem);
+  border-bottom: 1px solid var(--ald-border);
+  background:
+    radial-gradient(60% 90% at 85% 0%, rgba(31, 91, 255, 0.08) 0%, rgba(31, 91, 255, 0) 100%),
+    var(--ald-surface);
+}
+
+.ald-opener-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(1.75rem, 3.5vw, 4rem);
+  align-items: end;
+}
+
+.ald-opener-title {
+  font-size: clamp(2.6rem, 1.85rem + 3.6vw, 4.9rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+@media (max-width: 900px) {
+  .ald-opener-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   5. Regulatory Accreditations Strip & Editorial Statement (.ald-statement)
+   ========================================================================== */
+.ald-trust-strip {
+  position: relative;
+  z-index: 4;
+  background-color: var(--ald-surface-card);
+  border-bottom: 1px solid var(--ald-border);
+  padding: 1.65rem 0;
+}
+
+.ald-trust-header {
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ald-ink-muted);
+  margin-bottom: 1.1rem;
+}
+
+.ald-trust-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ald-trust-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background-color: var(--ald-surface);
+  border: 1px solid var(--ald-border);
+  transition: transform 0.35s var(--ald-ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ald-trust-pill:hover {
+  transform: translateY(-3px);
+  border-color: rgba(31, 91, 255, 0.28);
+  box-shadow: 0 12px 24px -12px rgba(10, 27, 61, 0.12);
+}
+
+.ald-trust-pill img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ald-trust-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ald-ink);
+  line-height: 1.2;
+}
+
+.ald-trust-sub {
+  font-size: 0.69rem;
+  color: var(--ald-ink-secondary);
+  line-height: 1.25;
+}
+
+@media (max-width: 1080px) {
+  .ald-trust-row {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+
+.ald-statement-section {
+  position: relative;
+  z-index: 4;
+  padding: var(--ald-section-space) 0;
+  background-color: var(--ald-surface);
+  border-bottom: 1px solid var(--ald-border);
+}
+
+.ald-stats-bar {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.ald-stats-bar:has(+ [data-ald-rise]) {
+  padding-bottom: clamp(2.5rem, 4vw, 4.25rem);
+  margin-bottom: clamp(2.5rem, 4vw, 4.25rem);
+  border-bottom: 1px solid var(--ald-border);
+}
+
+.ald-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.ald-stat-num {
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 1.8rem + 2.2vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ald-ink);
+  margin-bottom: 0.45rem;
+}
+
+.ald-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ald-ink-secondary);
+  line-height: 1.35;
+}
+
+.ald-statement-text {
+  font-family: var(--font-heading);
+  font-size: clamp(1.95rem, 1.3rem + 2.9vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.034em;
+  color: var(--ald-ink);
+  max-width: 24ch;
+}
+
+.ald-statement-text .is-muted {
+  color: var(--ald-ink-muted);
+}
+
+.ald-statement-text .is-accent {
+  color: var(--ald-accent);
+}
+
+.ald-inline-pic {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.75em;
+  height: 0.96em;
+  border-radius: 0.24em;
+  overflow: hidden;
+  margin: 0 0.12em;
+  transform: translateY(-0.08em);
+  box-shadow: 0 8px 20px -6px rgba(10, 27, 61, 0.22);
+}
+
+.ald-inline-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .ald-stats-bar {
+    grid-template-columns: 1fr;
+  }
+  .ald-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+@media (max-width: 560px) {
+  .ald-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   6. Aldmere Horizontal Expanding Panels (.ald-panels)
+   ========================================================================== */
+.ald-section {
+  padding: var(--ald-section-space) 0;
+  position: relative;
+}
+
+.ald-section--card {
+  background-color: var(--ald-surface-card);
+  border-top: 1px solid var(--ald-border);
+  border-bottom: 1px solid var(--ald-border);
+}
+
+.ald-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 4vw, 3.75rem);
+}
+
+.ald-panels {
+  display: flex;
+  gap: 1.1rem;
+  min-height: 470px;
+  width: 100%;
+}
+
+.ald-panel {
+  position: relative;
+  flex: 1 1 0%;
+  border-radius: 24px;
+  background-color: var(--ald-surface-soft-blue);
+  color: var(--ald-ink);
+  overflow: hidden;
+  cursor: pointer;
+  padding: clamp(1.5rem, 2.2vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: flex 0.82s var(--ald-ease-panel), background-color 0.5s ease, transform 0.35s ease;
+  isolation: isolate;
+}
+
+.ald-panel--accent {
+  background-color: var(--ald-accent);
+  color: #FFFFFF;
+}
+
+.ald-panel.is-open {
+  flex: 3.25 1 0%;
+  color: #FFFFFF;
+  cursor: default;
+}
+
+.ald-panel-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  overflow: hidden;
+}
+
+.ald-panel.is-open .ald-panel-media {
+  opacity: 1;
+}
+
+.ald-panel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.14);
+  transition: transform 0.95s var(--ald-ease-panel);
+}
+
+.ald-panel.is-open .ald-panel-media img {
+  transform: scale(1);
+}
+
+.ald-panel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 27, 61, 0.25) 0%, rgba(10, 27, 61, 0.86) 100%);
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.ald-panel.is-open .ald-panel-scrim {
+  opacity: 1;
+}
+
+.ald-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ald-panel-step {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.ald-panel-toggle {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ald-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 0.55s var(--ald-ease-panel), background-color 0.35s ease, color 0.35s ease;
+}
+
+.ald-panel--accent:not(.is-open) .ald-panel-toggle {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.ald-panel.is-open .ald-panel-toggle {
+  transform: rotate(45deg);
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+}
+
+.ald-panel-body {
+  margin-top: auto;
+  max-width: 48ch;
+}
+
+.ald-panel-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: inherit !important;
+  margin-bottom: 0;
+  transition: margin-bottom 0.45s ease;
+}
+
+.ald-panel.is-open .ald-panel-title {
+  margin-bottom: 0.75rem;
+}
+
+.ald-panel-desc-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.55s var(--ald-ease-panel), opacity 0.45s ease;
+}
+
+.ald-panel.is-open .ald-panel-desc-wrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.ald-panel-desc-inner {
+  overflow: hidden;
+}
+
+.ald-panel-desc {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.98rem;
+  line-height: 1.62;
+  margin: 0;
+}
+
+@media (max-width: 920px) {
+  .ald-panels {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .ald-panel {
+    min-height: 120px;
+    flex: none !important;
+  }
+  .ald-panel.is-open {
+    min-height: 340px;
+  }
+}
+
+/* ==========================================================================
+   7. Aldmere Sticky Split-Scroll Service Showcase (.ald-showcase)
+   ========================================================================== */
+.ald-showcase {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 4.5vw, 5rem);
+  align-items: start;
+}
+
+.ald-showcase-sticky {
+  position: sticky;
+  top: 6.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+}
+
+.ald-showcase-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ald-accent);
+  letter-spacing: 0.04em;
+}
+
+.ald-showcase-counter .is-total {
+  color: var(--ald-ink-muted);
+  font-weight: 500;
+}
+
+.ald-showcase-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ald-showcase-dot {
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--ald-border-strong);
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ald-ink-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ald-showcase-dot:hover,
+.ald-showcase-dot.is-active {
+  background: var(--ald-accent);
+  border-color: var(--ald-accent);
+  color: #FFFFFF;
+}
+
+.ald-showcase-stage {
+  position: relative;
+  min-height: 310px;
+}
+
+.ald-showcase-copy {
+  transition: opacity 0.45s var(--ald-ease-out), transform 0.45s var(--ald-ease-out);
+}
+
+.ald-showcase-copy:not(.is-active) {
+  display: none;
+}
+
+.ald-showcase-copy.is-entering {
+  animation: aldCopyEnter 0.5s var(--ald-ease-out) forwards;
+}
+
+@keyframes aldCopyEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ald-check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 1.35rem 0 1.75rem;
+}
+
+.ald-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  color: var(--ald-ink);
+  font-weight: 500;
+}
+
+.ald-check-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ald-surface-soft-blue);
+  color: var(--ald-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ald-showcase-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.ald-media-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--ald-surface-card);
+  border: 1px solid var(--ald-border);
+  box-shadow: 0 22px 44px -26px rgba(10, 27, 61, 0.16);
+  transition: transform 0.55s var(--ald-ease-out), box-shadow 0.55s ease;
+}
+
+.ald-media-frame {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  filter: grayscale(0.85) brightness(0.94);
+  transition: filter 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.ald-media-card.is-active .ald-media-frame,
+.ald-media-card:hover .ald-media-frame {
+  filter: grayscale(0) brightness(1);
+}
+
+.ald-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.ald-media-badge {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  z-index: 2;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(10, 27, 61, 0.76);
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Mobile inline body inside each card when < 992px */
+.ald-media-mobile-body {
+  display: none;
+  padding: 1.5rem;
+}
+
+@media (max-width: 991px) {
+  .ald-showcase {
+    grid-template-columns: 1fr;
+  }
+  .ald-showcase-sticky {
+    display: none;
+  }
+  .ald-media-frame {
+    filter: none;
+  }
+  .ald-media-mobile-body {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   8. Sticky Split 7-Stage Hiring Process (.ald-process)
+   ========================================================================== */
+.ald-process-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(2rem, 4.5vw, 5rem);
+  align-items: start;
+}
+
+.ald-process-side {
+  position: sticky;
+  top: 7rem;
+}
+
+.ald-process-rail {
+  position: relative;
+  padding-left: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ald-process-line {
+  position: absolute;
+  left: 0.95rem;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  width: 2px;
+  background: var(--ald-border-strong);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ald-process-fill {
+  width: 100%;
+  height: 0%;
+  background: var(--ald-accent);
+  transition: height 0.15s linear;
+}
+
+.ald-step-card {
+  position: relative;
+  padding: 1.65rem 1.85rem;
+  border-radius: 18px;
+  background: var(--ald-surface);
+  border: 1px solid var(--ald-border);
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s var(--ald-ease-out), box-shadow 0.4s ease;
+}
+
+.ald-step-card.active {
+  background: var(--ald-surface-card);
+  border-color: rgba(31, 91, 255, 0.32);
+  box-shadow: 0 18px 36px -22px rgba(10, 27, 61, 0.16);
+}
+
+.ald-step-node {
+  position: absolute;
+  left: -2.75rem;
+  top: 1.65rem;
+  width: 1.95rem;
+  height: 1.95rem;
+  border-radius: 50%;
+  background: var(--ald-surface-card);
+  border: 2px solid var(--ald-border-strong);
+  color: var(--ald-ink-muted);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s var(--ald-ease-out);
+  z-index: 2;
+}
+
+.ald-step-card.active .ald-step-node {
+  background: var(--ald-accent);
+  border-color: var(--ald-accent);
+  color: #FFFFFF;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 5px rgba(31, 91, 255, 0.14);
+}
+
+.ald-step-phase {
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ald-accent);
+  margin-bottom: 0.35rem;
+}
+
+.ald-step-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.ald-step-desc {
+  font-size: 0.94rem;
+  color: var(--ald-ink-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 920px) {
+  .ald-process-layout {
+    grid-template-columns: 1fr;
+  }
+  .ald-process-side {
+    position: static;
+  }
+}
+
+/* ==========================================================================
+   9. Aldmere Sticky-Left + Morphing +/− FAQ Accordion (.ald-faq-layout)
+   ========================================================================== */
+.ald-faq-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(2rem, 4.5vw, 5rem);
+  align-items: start;
+}
+
+.ald-faq-side {
+  position: sticky;
+  top: 7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.ald-faq-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ald-faq-pill {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--ald-border-strong);
+  background: var(--ald-surface-card);
+  color: var(--ald-ink-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.ald-faq-pill:hover,
+.ald-faq-pill.active {
+  background: var(--ald-accent);
+  border-color: var(--ald-accent);
+  color: #FFFFFF;
+}
+
+.ald-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ald-border-strong);
+}
+
+.ald-faq-item {
+  border-bottom: 1px solid var(--ald-border-strong);
+}
+
+.ald-faq-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1.45rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ald-ink);
+  transition: color 0.25s ease;
+}
+
+.ald-faq-trigger:hover {
+  color: var(--ald-accent);
+}
+
+.ald-faq-q {
+  font-family: var(--font-heading);
+  font-size: clamp(1.12rem, 1.02rem + 0.45vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: inherit !important;
+  margin: 0;
+}
+
+.ald-faq-plus {
+  position: relative;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+  color: var(--ald-accent);
+}
+
+.ald-faq-bar {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform 0.42s var(--ald-ease-panel), opacity 0.3s ease;
+}
+
+.ald-faq-bar.is-vert {
+  transform: rotate(90deg);
+}
+
+.ald-faq-item.active .ald-faq-bar.is-vert {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.ald-faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.46s var(--ald-ease-panel);
+}
+
+.ald-faq-item.active .ald-faq-body {
+  grid-template-rows: 1fr;
+}
+
+.ald-faq-body-inner {
+  overflow: hidden;
+}
+
+.ald-faq-answer {
+  padding-bottom: 1.55rem;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--ald-ink-secondary);
+  max-width: 60ch;
+}
+
+@media (max-width: 900px) {
+  .ald-faq-layout {
+    grid-template-columns: 1fr;
+  }
+  .ald-faq-side {
+    position: static;
+  }
+}
+
+/* ==========================================================================
+   10. Editorial Bento / Value Cards & Split Consultation Section
+   ========================================================================== */
+.ald-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.ald-cards-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ald-card {
+  background: var(--ald-surface-card);
+  border: 1px solid var(--ald-border);
+  border-radius: 20px;
+  padding: clamp(1.6rem, 2.2vw, 2.25rem);
+  transition: transform 0.45s var(--ald-ease-out), border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.ald-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(31, 91, 255, 0.28);
+  box-shadow: 0 22px 44px -26px rgba(10, 27, 61, 0.16);
+}
+
+.ald-card-num {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ald-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 920px) {
+  .ald-cards-grid,
+  .ald-cards-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Split Consultation Block */
+.ald-consult-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+.ald-consult-avatars {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.ald-consult-avatars img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ald-surface);
+  margin-left: -12px;
+  box-shadow: 0 6px 14px rgba(10, 27, 61, 0.12);
+}
+
+.ald-consult-avatars img:first-child {
+  margin-left: 0;
+}
+
+.ald-next-steps {
+  list-style: none;
+  counter-reset: nextstep;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ald-border);
+}
+
+.ald-next-steps li {
+  counter-increment: nextstep;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.94rem;
+  color: var(--ald-ink-secondary);
+}
+
+.ald-next-steps li::before {
+  content: '0' counter(nextstep);
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ald-accent);
+  flex-shrink: 0;
+}
+
+.ald-form-card {
+  background: var(--ald-surface-card);
+  border-radius: 22px;
+  border: 1px solid var(--ald-border);
+  padding: clamp(1.75rem, 2.8vw, 2.75rem);
+  box-shadow: 0 24px 48px -28px rgba(10, 27, 61, 0.18);
+}
+
+.ald-form-card .form-control {
+  border-radius: 12px;
+  border: 1px solid var(--ald-border-strong);
+  background: var(--ald-surface);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ald-form-card .form-control:focus {
+  background: #FFFFFF;
+  border-color: var(--ald-accent);
+  box-shadow: 0 0 0 4px rgba(31, 91, 255, 0.1);
+}
+
+@media (max-width: 920px) {
+  .ald-consult-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Split Service Deep-Dive Sections (for services.html & about.html) */
+.ald-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4.5vw, 4.75rem);
+  align-items: center;
+}
+
+.ald-split--reverse .ald-split-media {
+  order: -1;
+}
+
+.ald-split-media {
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.2;
+  box-shadow: 0 24px 48px -26px rgba(10, 27, 61, 0.18);
+}
+
+.ald-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.ald-mini-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin: 1.5rem 0 1.85rem;
+}
+
+.ald-mini-feature {
+  background: var(--ald-surface-card);
+  border: 1px solid var(--ald-border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+}
+
+.ald-section--card .ald-mini-feature {
+  background: var(--ald-surface);
+}
+
+.ald-mini-feature strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ald-ink);
+  margin-bottom: 0.2rem;
+}
+
+.ald-mini-feature span {
+  font-size: 0.8rem;
+  color: var(--ald-ink-secondary);
+  line-height: 1.45;
+  display: block;
+}
+
+@media (max-width: 920px) {
+  .ald-split {
+    grid-template-columns: 1fr;
+  }
+  .ald-split--reverse .ald-split-media {
+    order: 0;
+  }
+  .ald-mini-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   11. Signature Vivid Royal-Blue Aldmere Footer & Giant Rising Wordmark
+   ========================================================================== */
+.ald-footer {
+  background-color: var(--ald-accent);
+  color: #FFFFFF;
+  padding: clamp(4.5rem, 6vw, 7rem) 0 2rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.ald-footer-top {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ald-footer-headline {
+  color: #FFFFFF !important;
+  font-size: clamp(2rem, 1.5rem + 2.3vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.65rem;
+  max-width: 16ch;
+}
+
+.ald-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.ald-footer-label {
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: rgba(255, 255, 255, 0.64);
+  margin-bottom: 0.9rem;
+}
+
+.ald-footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ald-footer-links a {
+  color: #FFFFFF;
+  font-size: 0.94rem;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.ald-footer-links a:hover {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.ald-footer-mid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.8fr 0.7fr;
+  gap: 2rem;
+  padding: clamp(2.25rem, 4vw, 3.25rem) 0;
+}
+
+.ald-footer-text {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  margin: 0;
+}
+
+.ald-footer-wordmark {
+  font-family: var(--font-heading);
+  font-size: clamp(3.4rem, 13.4vw, 12.2rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  text-align: center;
+  margin: 0.5rem 0 1.25rem;
+  user-select: none;
+  color: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.32) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  overflow: hidden;
+}
+
+.ald-wordmark-char {
+  display: inline-block;
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.34) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  will-change: transform;
+}
+
+.ald-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.ald-back-top {
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0.9;
+}
+
+.ald-back-top:hover {
+  opacity: 1;
+}
+
+@media (max-width: 920px) {
+  .ald-footer-top {
+    grid-template-columns: 1fr;
+  }
+  .ald-footer-mid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ald-footer-mid,
+  .ald-footer-cols {
+    grid-template-columns: 1fr;
+  }
+}
