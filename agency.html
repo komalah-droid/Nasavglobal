@@ -26,7 +26,7 @@
 
   <link rel="icon" type="image/png" href="assets/logos/favicon.png">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/aldmere.css?v=13">
+  <link rel="stylesheet" href="assets/css/aldmere.css?v=15">
   <script src="assets/js/site-config.js?v=2"></script>
 </head>
 
@@ -66,7 +66,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="dropdown-title">1. Recruitment</div>
+                  <div class="dropdown-title">Recruitment</div>
                   <div class="dropdown-desc">Find suitable domestic helpers.</div>
                 </div>
               </a>
@@ -78,7 +78,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="dropdown-title">2. Screening &amp; Selection</div>
+                  <div class="dropdown-title">Screening &amp; Selection</div>
                   <div class="dropdown-desc">Help employers choose candidates.</div>
                 </div>
               </a>
@@ -488,7 +488,7 @@
             <div class="ald-showcase-stage">
               <!-- Copy 01 -->
               <div class="ald-showcase-copy is-active">
-                <h3 class="ald-h3" style="margin-bottom: 0.75rem;">1. Recruitment</h3>
+                <h3 class="ald-h3" style="margin-bottom: 0.75rem;">Recruitment</h3>
                 <p class="ald-lead" style="font-size: 0.98rem;">
                   Find suitable domestic helpers.
                 </p>
@@ -511,7 +511,7 @@
 
               <!-- Copy 02 -->
               <div class="ald-showcase-copy">
-                <h3 class="ald-h3" style="margin-bottom: 0.75rem;">2. Screening &amp; Selection</h3>
+                <h3 class="ald-h3" style="margin-bottom: 0.75rem;">Screening &amp; Selection</h3>
                 <p class="ald-lead" style="font-size: 0.98rem;">
                   Help employers choose candidates.
                 </p>
@@ -687,7 +687,7 @@
                   loading="lazy">
               </div>
               <div class="ald-media-mobile-body">
-                <h3 class="ald-h3" style="margin-bottom: 0.5rem;">1. Recruitment</h3>
+                <h3 class="ald-h3" style="margin-bottom: 0.5rem;">Recruitment</h3>
                 <p style="font-size: 0.94rem; margin-bottom: 1rem;">Find suitable domestic helpers.</p>
                 <a href="services.html#recruitment" class="ald-text-link">Learn More &amp; Inquire →</a>
               </div>
@@ -700,7 +700,7 @@
                   alt="Domestic Helper Screening and Selection training" loading="lazy">
               </div>
               <div class="ald-media-mobile-body">
-                <h3 class="ald-h3" style="margin-bottom: 0.5rem;">2. Screening &amp; Selection</h3>
+                <h3 class="ald-h3" style="margin-bottom: 0.5rem;">Screening &amp; Selection</h3>
                 <p style="font-size: 0.94rem; margin-bottom: 1rem;">Help employers choose candidates.</p>
                 <a href="services.html#placement" class="ald-text-link">Learn More &amp; Inquire →</a>
               </div>
@@ -1002,32 +1002,36 @@
       </div>
     </section>
 
-    <!-- 8. Aldmere Split Consultation Section ("What Happens Next" + Form Card) -->
-    <section class="ald-section ald-section--card" id="enquireSection">
-      <div class="ald-container ald-consult-grid">
-        <div data-ald-rise>
-          <span class="ald-eyebrow">Free Household Assessment</span>
+    <!-- 8. Full-Bleed Consultation Section with Frosted Glass Card -->
+    <section class="ald-consult-banner" id="enquireSection">
+      <div class="ald-consult-bg" aria-hidden="true">
+        <img src="assets/images/faq-consultation.jpg"
+          alt="Nasav Global Licensing Consultant Reviewing Employer Requirements" loading="lazy">
+      </div>
+      <div class="ald-consult-scrim" aria-hidden="true"></div>
+
+      <div class="ald-container">
+        <div class="ald-consult-glass">
           <h2 class="ald-h2">Request Free Consultation.</h2>
-          <p class="ald-lead">
+          <p class="ald-consult-glass-sub">
             Fill out your details and our licensing consultant will respond with suitable candidate biodatas within 2
             hours.
           </p>
-        </div>
 
-        <div class="ald-form-card" data-ald-rise>
           <form id="consultationForm">
-            <div class="form-group">
-              <label class="form-label" for="consName">Your Full Name *</label>
-              <input type="text" class="form-control" id="consName" required
-                placeholder="e.g. Tan Sri / Dato / Mr. Tan / Puan Siti">
+            <div class="ald-consult-row">
+              <div class="form-group">
+                <label class="form-label" for="consName">Your Full Name *</label>
+                <input type="text" class="form-control" id="consName" required placeholder="Your Name">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="consPhone">WhatsApp / Number *</label>
+                <input type="tel" class="form-control" id="consPhone" required placeholder="e.g. 012-345 6789">
+              </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="consPhone">WhatsApp / Mobile Contact *</label>
-              <input type="tel" class="form-control" id="consPhone" required placeholder="e.g. 012-345 6789">
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="ald-consult-row">
               <div class="form-group">
                 <label class="form-label" for="consService">Service Focus</label>
                 <select class="form-control" id="consService">
@@ -1041,8 +1045,8 @@
               <div class="form-group">
                 <label class="form-label" for="consNationality">Helper Nationality</label>
                 <select class="form-control" id="consNationality">
-                  <option value="Indonesian">🇮🇩 Indonesian</option>
-                  <option value="Filipino">🇵🇭 Filipino</option>
+                  <option value="Indonesian">Indonesian</option>
+                  <option value="Filipino">Filipino</option>
                   <option value="Either">Either is Fine</option>
                 </select>
               </div>
@@ -1051,10 +1055,11 @@
             <div class="form-group">
               <label class="form-label" for="consNotes">Household Details or Specific Needs (Optional)</label>
               <textarea class="form-control" id="consNotes"
-                placeholder="e.g. Elderly father with mobility support needed, 3-storey landed house in PJ, looking for helper starting next month..."></textarea>
+                placeholder="Tell us about your household needs or preferred start date..."></textarea>
             </div>
 
-            <button type="submit" class="ald-btn ald-btn--lg" style="width: 100%;" id="submitConsultationBtn">
+            <button type="submit" class="ald-btn ald-btn--lg" style="width: 100%; margin-top: 0.25rem;"
+              id="submitConsultationBtn">
               <span class="ald-btn-label">
                 <span class="ald-btn-text">Send Request via WhatsApp</span>
                 <span class="ald-btn-text" aria-hidden="true">Send Request via WhatsApp</span>
@@ -1115,8 +1120,8 @@
           <div>
             <div class="ald-footer-label">Our Services</div>
             <ul class="ald-footer-links">
-              <li><a href="services.html#recruitment">1. Recruitment</a></li>
-              <li><a href="services.html#placement">2. Screening &amp; Selection</a></li>
+              <li><a href="services.html#recruitment">Recruitment</a></li>
+              <li><a href="services.html#placement">Screening &amp; Selection</a></li>
               <li><a href="services.html#documentation">Employment Documentation</a></li>
               <li><a href="services.html#immigration">Immigration &amp; Work Permits</a></li>
               <li><a href="services.html#fomema">Medical &amp; FOMEMA</a></li>

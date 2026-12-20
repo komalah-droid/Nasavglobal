@@ -707,10 +707,7 @@
 /* Responsive Adjustments */
 @media (max-width: 900px) {
   .emons-editorial-card {
-    bottom: 5.2rem;
-    padding: 1.15rem 1.2rem;
-    width: calc(100% - 2rem);
-    left: 1rem;
+    display: none;
   }
 
   .emons-card-title {
