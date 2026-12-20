@@ -2298,25 +2298,11 @@ async function initNasavHomeDiorama() {
   const highlightRing = new THREE.Mesh(new THREE.RingGeometry(3.4, 3.8, 40), ringMat);
   highlightRing.rotation.x = -Math.PI / 2;
   highlightRing.position.y = 0.16;
+  highlightRing.visible = false;
   scene.add(highlightRing);
 
-  // Animated pulsing beacons on all 5 houses during City View
+  // Pulsing ground rings disabled to prevent z-fighting on lawns
   const overviewBeacons = [];
-  ['kitchen', 'cleaning', 'laundry', 'childcare', 'elderly'].forEach((key, idx) => {
-    const z = ZONES[key];
-    const bMat = new THREE.MeshBasicMaterial({
-      color: z.color,
-      transparent: true,
-      opacity: 0.35,
-      side: THREE.DoubleSide,
-      depthWrite: false
-    });
-    const bRing = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.75, 32), bMat);
-    bRing.rotation.x = -Math.PI / 2;
-    bRing.position.set(z.ringPos.x, 0.16, z.ringPos.z);
-    scene.add(bRing);
-    overviewBeacons.push({ mesh: bRing, mat: bMat, phase: idx * 0.72 });
-  });
 
   const clickableZones = [];
   let mixer = null;
@@ -2381,10 +2367,6 @@ async function initNasavHomeDiorama() {
     btn.dataset.zone = key;
     btn.setAttribute('aria-label', `Explore ${z.label} home`);
     btn.innerHTML = `
-      <span class="diorama-pin-dot-wrap" aria-hidden="true">
-        <span class="diorama-pin-pulse" style="background:${z.color}"></span>
-        <span class="diorama-pin-dot" style="background:${z.color}"></span>
-      </span>
       <span>${z.label}</span>
       <span class="diorama-pin-arrow" aria-hidden="true">›</span>
     `;
